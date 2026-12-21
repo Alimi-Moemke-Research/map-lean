@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the version of the Lean proof you used."
+title: "A 3/2-Approximation for Matching Augmentation Relative to the Cut LP"
+type: software
+authors:
+  - family-names: "Alimi"
+    given-names: "Morteza"
+  - family-names: "Mömke"
+    given-names: "Tobias"
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+license: Apache-2.0
+repository-code: "https://github.com/Alimi-Moemke-Research/map-lean"
+abstract: >-
+  We verify in Lean 4 a deterministic polynomial-time algorithm for
+  matching augmentation. Given the graph alone, it returns a feasible
+  augmentation of cost at most 3/2 times the value of every feasible
+  solution of the cut LP. A family of simple graphs with a perfect free
+  matching gives a lower bound of 42/31 on the integrality gap.
+  We prove a sharp gap of 4/3 for instances admitting a half-integral
+  optimum. We also verify polynomial-time algorithms for rounding a
+  supplied half-integral solution and for computing a minimum
+  factor-critical true-twin expansion of a connected graph.
+keywords:
+  - matching augmentation
+  - two-edge connectivity
+  - cut LP
+  - integrality gap
+  - approximation algorithms
+  - Lean 4

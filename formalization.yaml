@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: A 3/2-Approximation for Matching Augmentation Relative to the Cut LP
+  authors: ["Morteza Alimi", "Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    In matching augmentation, one adds unit-cost links to a given free
+    matching to obtain a 2-edge-connected spanning graph. We verify a deterministic
+    polynomial-time algorithm that takes the graph alone and returns a
+    feasible set of links costing at most 3/2 times the value of every
+    feasible solution of the cut LP. A family of simple graphs with a
+    perfect free matching gives an integrality gap of at least 42/31.
+    We determine both optima and prove that the unique LP optimum has
+    least common denominator 2^k on the instance with 10k − 4 vertices
+    for each integer k ≥ 2.
+    For arbitrary free edges, a second polynomial-time algorithm rounds
+    a supplied feasible half-integral solution with u ones and b halves
+    to at most u + floor(2b/3) links. On matching augmentation instances
+    admitting a half-integral optimum, the gap is exactly 4/3. We also
+    verify a polynomial-time algorithm that makes a connected graph
+    factor-critical by adding the fewest possible true twins. This number
+    equals the minimum number of even ears after doubling every adjacency,
+    for every choice of starting vertex.
+
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [90C27, 05C85, 03B35]
+
+sources:
+  - title: A 3/2-Approximation for Matching Augmentation Relative to the Cut LP
+    authors: ["Morteza Alimi", "Tobias Mömke"]
+    type: paper
+    relationship: formalizes
+    location: Unpublished manuscript of 17 December 2026, Theorems 1.1–1.3 and 4.1
+    note: >-
+      Optimality of the computed twin count and its equality with the
+      minimum even-ear count extend the expansion bound in the manuscript.
+      No claim of priority is made for this characterization.
+  - title: A Simple LP-Based Approximation Algorithm for the Matching Augmentation Problem
+    authors: ["Étienne Bamas", "Marina Drygala", "Ola Svensson"]
+    type: paper
+    relationship: formalizes
+    id: https://arxiv.org/abs/2202.07283v2
+    location: Theorem 2 and Figure 1(a)
+    note: >-
+      MAP/Prism.lean verifies the triangular prism example used for the
+      lower bound in the half-integral case. The 3/2 algorithm in this
+      project uses a different construction.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0, Mathlib, CSLib, CSLib Frontier, Lake Comparator, Con-Ron, NanoDa and Lean4Lean
+      prompting_notes: >-
+        Morteza Alimi and Tobias Mömke developed the mathematics of the
+        source manuscript. Tobias Mömke directed the formalization.
+        AI agents wrote and revised the Lean proofs and algorithms,
+        explored simplifications and extensions, and prepared the comparison
+        statements, proofs and verification checks.
+  notes: >-
+    This repository contains the substantive Lean development. The
+    comparison uses the existing proofs and encoded algorithms from this
+    project. DEPENDENCIES.md lists the pinned libraries.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Agents checked the statements against the Lean definitions, theorem
+    hypotheses and implementation guarantees. The repository includes
+    axiom checks, proof dependency checks and examples. This review was
+    automated.
+
+status:
+  scope: >-
+    The six compared statements cover the main approximation theorem,
+    the exact lower-bound family, its gap consequence, half-integral
+    rounding, the sharp half-integral gap and optimal true-twin expansion.
+    The three algorithmic statements include polynomial bounds in the
+    encoded input length on a deterministic multitape Turing machine.
+    The additional appendix results and their running-time claims are
+    outside this comparison. The counts below exclude the deliberately
+    unproved statements in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: MAPRegistry.three_halves_polytime, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: MAPRegistry.exact_family, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: MAPRegistry.gap_witness, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: MAPRegistry.half_polytime, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: MAPRegistry.sharp_gap, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: MAPRegistry.Twins.optimal_expansion_polytime, file: Solution.lean, comparator_config: comparator.json}
+
+fidelity:
+  divergences: >-
+    The main algorithm accepts labelled, loopless multigraphs with at least
+    two vertices, a possibly empty free matching and at least two edges
+    across every nontrivial cut when all links are available. It compares
+    one output with every feasible real vector with coordinates in [0,1].
+    The comparison vector is absent from the input. The half-integral
+    algorithm also receives the sets of links at one and at one half.
+    Finding a half-integral optimum is outside the claim. The extension
+    to true twins computes an optimal expansion and the minimum count.
+    The rooted ear decompositions are proved to exist for each root.

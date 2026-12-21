@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MAPRegistry.three_halves_polytime",
+    "MAPRegistry.exact_family",
+    "MAPRegistry.gap_witness",
+    "MAPRegistry.half_polytime",
+    "MAPRegistry.sharp_gap",
+    "MAPRegistry.Twins.optimal_expansion_polytime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

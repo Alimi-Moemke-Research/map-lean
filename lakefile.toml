@@ -1,0 +1,60 @@
+name = "map"
+version = "0.1.0"
+defaultTargets = ["MAP", "Algorithms", "Solution"]
+enableArtifactCache = true
+restoreAllArtifacts = true
+platformIndependent = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+
+[[lean_lib]]
+name = "MAP"
+
+[[lean_lib]]
+name = "Algorithms"
+srcDir = "Algorithms"
+roots = [
+  "AllowedBackend", "Ascent", "Backend", "BlockBackend", "BlockExpansion",
+  "CapacityGraph", "ChoosePair", "Components", "ContractionBackend", "CutWitness",
+  "CycleBackend", "CycleLoop", "CycleMatching", "CyclePairs", "CyclePotential",
+  "CycleSolver", "Descent", "EarLoop", "EndpointBackend", "EndpointTransport",
+  "EvenSolver", "Expansion", "ExpansionBackend", "FaceBisection", "FaceBox",
+  "FaceContact", "FaceContactSpec", "FaceContactTime", "FaceCore", "FaceCutRows",
+  "FaceCuts", "FaceDecode", "FaceFrozen", "FaceGrowth", "FaceNorm",
+  "FaceOps", "FaceOrient", "FacePinnedDecode", "FaceRank", "FaceReduce",
+  "FaceSeparation", "FaceTime", "FaceWalk", "FaceWalkSpec", "FastSolver",
+  "FlexBackend", "FlexEndpoint", "FlexLoop", "ForestCompress", "ForestSolver",
+  "ForestSpec", "FourCut", "GridCore", "GridCorrect", "GridDecode",
+  "GridInvariant", "GridSolver", "GridTime", "HalfDecode", "HalfLoop",
+  "HalfSolver", "HalfState", "Incidence", "Input", "JainChosen",
+  "JainCorrect", "JainGrowth", "JainLoop", "JainPinned", "JainSolver",
+  "JainTime", "JoinBackend", "KernelCore", "KernelDirection", "KernelTime",
+  "LabelsBackend", "LocalGraph", "MateBackend", "MaxAdj", "MergeInput",
+  "MergeInputIso", "MinCut", "MoveLabels", "MovePairs", "NearHalf",
+  "NearInput", "NearSolver", "PairTest", "Pendant", "PieceBackend",
+  "PotentialBackend", "ProjectionBackend", "QuarterSolver", "QuarterTable", "QuarterWeights",
+  "Queries", "QueriesSpec", "RepairAll", "RepairBackend", "ReserveGraph",
+  "ReverseDelete", "RevisedRounding", "RevisedSolver", "RootSolver", "SaturationBackend",
+  "SavingBuy", "SavingComponent", "SavingCycle", "SavingExit", "SavingLift",
+  "SavingLoop", "SavingMargin", "SavingMatching", "SavingPlan", "SavingPurchase",
+  "SavingRun", "SavingSeparator", "SavingSolver", "SavingTerminal", "SavingTransfer",
+  "SavingWeights", "ScaledWeight", "SelectSolution", "Solver", "SparseClasses",
+  "SparseCopies", "SparseCover", "SparseDesignated", "SparseDuplicate", "SparseDyadic",
+  "SparseFinish", "SparseHit", "SparseInput", "SparseJain", "SparsePick",
+  "SparseRemoval", "SparseRounds", "SparseSelect", "SparseSolver", "SparseSupplement",
+  "SparseTriples", "SplitBackend", "StrictDecode", "StrictSolver", "SupportSolver",
+  "TraceBackend", "VisitedBackend", "WBound", "WContract", "WeightChange",
+  "WeightSum", "WeightTable", "WeightTrials", "WeightUpdate", "WeightedData",
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
