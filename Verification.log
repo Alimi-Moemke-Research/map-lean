@@ -1,0 +1,88 @@
+Matching augmentation in Lean 4 | Local verification | 2026-12-22
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Palomar routines from https://github.com/PalomarRegistry/PalomarSubmission/tree/d066dabad07f4926a9cc6e51c0a69424d3305af0
+Configuration: comparator.json
+Source and script revision in map-lean: 949a8c2127811221147599445e29f6427527a1b5
+SHA256SUMS covers this log and every other tracked file except the checksum list itself.
+
+Scope
+All 530 proof and implementation modules were rebuilt from source with
+warnings treated as errors, using the pinned dependency cache. A separate
+build of Challenge and Solution produced the six expected placeholder
+warnings in Challenge. The solution uses no placeholders.
+The canonical Challenge was compiled under a fresh module name with only
+the toolchain and the allowed library paths. Its imports exclude the MAP
+sources and CSLib Frontier. The verification script independently exported
+both modules through Lake. Both export files matched the corresponding
+canonical comparison inputs byte for byte.
+
+Local isolation
+This host denied the NETLINK_ROUTE socket needed for nested Bubblewrap
+loopback setup. Lake Comparator therefore judged the two static exports
+with --inadvisably-no-sandbox inside the existing workspace isolation.
+This log records local checks. It does not certify the hosted environment,
+editorial review or registration.
+
+Source and build checks
+Palomar lexical source checks {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 540}
+Lean headers accepted for 540 submitted source files
+Toolchain v4.37.0
+Mathlib alignment [{'revision': 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a', 'toolchain': 'leanprover/lean4:v4.37.0'}]
+Palomar metadata A 3/2-Approximation for Matching Augmentation Relative to the Cut LP source-based Apache-2.0 LICENSE
+Configured theorems 6
+Canonical packages ['Cli', 'LeanSearchClient', 'Qq', 'aesop', 'batteries', 'cslib', 'importGraph', 'mathlib', 'plausible', 'proofwidgets']
+Challenge size 11502 bytes 229 lines
+preflight passed
+Recursive import audit outside Lean: 1677 files, 0 untrusted
+Allowed roots: Mathlib, CSLib
+Core notation audit: 6 theorem signatures validated
+CITATION.cff: matched the CFF 1.2.0 schema
+lake --wfail build: Build completed successfully (6966 jobs).
+lake build Challenge Solution: Build completed successfully (6604 jobs).
+
+Project audit and 69 examples
+$ lake env sh Checks/check.sh
+Checking Checks/Audit.lean
+314 declarations checked
+Checking Checks/AuditBackend.lean
+369 declarations checked
+Checking Checks/AuditAll.lean
+Checked 10237 declarations (8093 theorems) in 530 project modules
+Checking Checks/RevisedAudit.lean
+Checked 38 proof dependencies for 15 results
+Checking Checks/ExtensionAudit.lean
+Checked 5898 declarations (4698 theorems) in 317 project modules
+Checking Checks/ExtensionSolverAudit.lean
+Checked 6986 declarations (5547 theorems) in 364 project modules
+Checking Checks/Examples.lean
+Checking Checks/FaceExamples.lean
+Checking Checks/AppendixExamples.lean
+Project checks passed.
+
+Export SHA-256
+d8ad96add8d249aeaf493fd66d5063f39226c0bb20de6572f477e6721393ab39  challenge.ndjson
+0b9b1ad41096b630df95e0e2f6c1d663f004bfb6c335c9a1c423952a2da1f0ad  solution.ndjson
+
+Lake Comparator and Con-Ron
+Lake Comparator accepted nested sandbox False
+compare_statements success
+check_axioms success
+Lean default kernel success
+judge passed
+Stage conron
+con-ron: accepted 30060 declarations (--verified)
+conron passed
+
+Independent replay
+$ MAP_NANODA=1 bash verify.sh
+con-ron: accepted 8723 declarations, 6 axioms justified by the solution solution.ndjson (30060 declarations accepted) (--verified)
+con-ron: theorem MAPRegistry.three_halves_polytime justified by the solution
+con-ron: theorem MAPRegistry.exact_family justified by the solution
+con-ron: theorem MAPRegistry.gap_witness justified by the solution
+con-ron: theorem MAPRegistry.half_polytime justified by the solution
+con-ron: theorem MAPRegistry.sharp_gap justified by the solution
+con-ron: theorem MAPRegistry.Twins.optimal_expansion_polytime justified by the solution
+checked 30057 declarations
+Checked 31566 declarations with no errors
+The final two declaration counts are reported by Lean4Lean and NanoDa,
+respectively. Each checker counts declarations according to its own format.
