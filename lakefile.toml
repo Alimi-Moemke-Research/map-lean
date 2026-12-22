@@ -1,9 +1,6 @@
 name = "map"
 version = "0.1.0"
 defaultTargets = ["MAP", "Algorithms", "Solution"]
-enableArtifactCache = true
-restoreAllArtifacts = true
-platformIndependent = true
 
 [leanOptions]
 autoImplicit = false
